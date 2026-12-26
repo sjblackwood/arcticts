@@ -65,32 +65,7 @@ source("code/fun_clucomp.R")
 source("code/fun_kneedle.R")
 ```
 
-This report uses R [@R-base] and R packages 
-`dplyr` [@R-dplyr],
-`tidyr` [@R-tidyr],
-`readxl` [@R-readxl],
-`ggplot2` [@R-ggplot2],
-`patchwork` [@R-patchwork],
-`plotly` [@R-plotly],
-`leaflet` [@R-leaflet],
-`RColorBrewer` [@R-RColorBrewer],
-`htmltools` [@R-htmltools],
-`mapview` [@R-mapview],
-`webshot` [@R-webshot],
-`car` [@R-car],
-`sf` [@R-sf],
-`marmap` [@R-marmap],
-`rnaturalearth` [@R-rnaturalearth],
-`imputeTS` [@R-imputeTS],
-`fpc` [@R-fpc],
-`cluster` [@R-cluster],
-`zoo` [@R-zoo],
-`dtw` [@R-dtw],
-`dbscan` [@R-dbscan],
-`nlme` [@R-nlme],
-`simr` [@R-simr], and
-`pwr` [@R-pwr].
-
+This report uses R [@R-base] and R packages `dplyr` [@R-dplyr], `tidyr` [@R-tidyr], `readxl` [@R-readxl], `ggplot2` [@R-ggplot2], `patchwork` [@R-patchwork], `plotly` [@R-plotly], `leaflet` [@R-leaflet], `RColorBrewer` [@R-RColorBrewer], `htmltools` [@R-htmltools], `mapview` [@R-mapview], `webshot` [@R-webshot], `car` [@R-car], `sf` [@R-sf], `marmap` [@R-marmap], `rnaturalearth` [@R-rnaturalearth], `imputeTS` [@R-imputeTS], `fpc` [@R-fpc], `cluster` [@R-cluster], `zoo` [@R-zoo], `dtw` [@R-dtw], `dbscan` [@R-dbscan], `nlme` [@R-nlme], `simr` [@R-simr], and `pwr` [@R-pwr].
 
 ```{r}
 # Significance level
@@ -588,7 +563,6 @@ for (i in 1:length(CLresults)) {
 }
 ```
 
-
 # Clustering based on dynamic time warping (DTW)
 
 ```{r}
@@ -628,9 +602,9 @@ for (k in 1:length(vars2study)) {
   for (i in 1:n_stations) {
     for (j in i:n_stations) {
       
-      # Assign the shorter series to be the query
-      tsq <- scale(na.omit(zoo(d_wide_impute[[k]][, i+1], vars2study)), scale = FALSE) # subtract the mean
-      tsr <- scale(na.omit(zoo(d_wide_impute[[k]][, j+1], vars2study)), scale = FALSE) # ""
+      # Assign the shorter series to be the query (REVISED DEC 2026)
+      tsq <- scale(na.omit(zoo(d_wide_impute[[k]][[i+1]], d_wide_impute[[k]]$Year)), scale = FALSE) # subtract the mean
+      tsr <- scale(na.omit(zoo(d_wide_impute[[k]][[j+1]], d_wide_impute[[k]]$Year)), scale = FALSE) # ""
       if (length(tsq) > length(tsr)) {
         tmp <- tsr
         tsr <- tsq
@@ -715,7 +689,7 @@ for (i in 1:length(vars2study)) {
   (sort(kNNdist(dtw_dissim[[i]], k = 1)))
   kNNdistplot(dtw_dissim[[i]], minPts = 2)
   # results from visual inspection:
-  epsvec <- c(0.3, 0.06, 1.6, 2.5, 2)
+  epsvec <- c(0.3, 0.09, 2.5, 3, 1.7)
   
   # store and print resulting clusters
   dbs <- dbscan(dtw_dissim[[i]], eps = epsvec[i], minPts = 2)$cluster
@@ -923,7 +897,6 @@ for (i in vars2study) {
 #                 outlier.size=4) + 
 #   geom_text_repel() + labs(title = "geom_text_repel()")
 ```
-
 
 ```{r}
 # Create a bib database for R packages

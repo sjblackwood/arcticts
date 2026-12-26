@@ -1,0 +1,6 @@
+"Variable","Values (Total)","Values (Observed)","Values (Imputed)","Values (Missing)","Years Imputed","Stations Imputed"
+"Temp",166,165,1,4,"2011","DBO3.8"
+"Salinity",166,165,1,4,"2011","DBO3.8"
+"SedChla",164,163,1,6,"2011","DBO3.8"
+"BiomGC",163,154,9,7,"2011, 2012, 2013","DBO3.1, DBO3.2, DBO3.3, DBO3.4, DBO3.8"
+"PhiGTE5",164,163,1,6,"2011","DBO3.8"

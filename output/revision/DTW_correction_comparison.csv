@@ -1,0 +1,6 @@
+"Variable","cor_distances","published","corrected","ARI"
+"Temp",0.664024090314839,"PAM, K = 2 (sizes 9/8)","ward.D2, K = 5 (sizes 5/4/4/3/1)",0.31266846361186
+"Salinity",0.646551622916405,"ward.D2, K = 4 (sizes 6/4/4/3)","PAM, K = 2 (sizes 12/5)",0.227272727272727
+"SedChla",0.410538265206638,"ward.D2, K = 5 (sizes 8/4/2/2/1)","complete, K = 2 (sizes 14/3)",0.0278592375366569
+"BiomGC",0.883070394357639,"complete, K = 3 (sizes 15/1/1)","complete, K = 3 (sizes 14/2/1)",0.726980728051392
+"PhiGTE5",0.69813999424622,"complete, K = 2 (sizes 16/1)","complete, K = 2 (sizes 16/1)",1
